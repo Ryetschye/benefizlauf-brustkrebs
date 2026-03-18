@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(test -d \"C:\\\\Users\\\\richie\\\\src\\\\benefizlauf-brustkrebs\")",
+      "Bash(dir)",
+      "WebFetch(domain:www.lauftreff-bad-abbach.de)",
+      "Bash(dir \"C:\\\\Users\\\\richie\\\\src\\\\benefizlauf-brustkrebs\")",
+      "WebFetch(domain:my.raceresult.com)",
+      "WebFetch(domain:www.spoferan.com)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(where node)",
+      "Bash(node --version)",
+      "Bash(cmd /c \"where node & where python3 & where php & where ruby & where npx\")",
+      "Bash(git -C \"C:/Users/richie/src/benefizlauf-brustkrebs\" status)",
+      "Bash(git -C \"/c/Users/richie/src/benefizlauf-brustkrebs\" status)",
+      "Bash(git --version)"
+    ]
+  }
+}

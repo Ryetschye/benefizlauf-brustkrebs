@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Pink Ribbon - Benefizlauf Brustkrebs -->
+  <!-- Ribbon shape made of two loops meeting at a knot at the bottom -->
+  <g>
+    <!-- Left loop -->
+    <path
+      d="M50 60
+         C50 60 20 50 18 32
+         C16 18 28 10 38 16
+         C44 20 48 30 50 42"
+      stroke="#E91E8C"
+      stroke-width="9"
+      stroke-linecap="round"
+      fill="none"
+    />
+    <!-- Right loop -->
+    <path
+      d="M50 60
+         C50 60 80 50 82 32
+         C84 18 72 10 62 16
+         C56 20 52 30 50 42"
+      stroke="#E91E8C"
+      stroke-width="9"
+      stroke-linecap="round"
+      fill="none"
+    />
+    <!-- Tails -->
+    <path
+      d="M50 60 L42 82"
+      stroke="#E91E8C"
+      stroke-width="9"
+      stroke-linecap="round"
+      fill="none"
+    />
+    <path
+      d="M50 60 L58 82"
+      stroke="#E91E8C"
+      stroke-width="9"
+      stroke-linecap="round"
+      fill="none"
+    />
+    <!-- Knot dot -->
+    <circle cx="50" cy="60" r="5" fill="#E91E8C"/>
+  </g>
+</svg>
