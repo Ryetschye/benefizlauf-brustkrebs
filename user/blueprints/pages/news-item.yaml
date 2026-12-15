@@ -1,0 +1,26 @@
+title: News-Artikel
+extends@: default
+
+form:
+  fields:
+    tabs:
+      type: tabs
+      active: 1
+
+      fields:
+
+        artikel:
+          type: tab
+          title: Artikel
+
+          fields:
+            header.summary:
+              type: textarea
+              label: Teaser / Kurztext
+              rows: 3
+              help: Wird auf der Übersichts- und Startseite angezeigt
+
+            header.image:
+              type: pagemediaselect
+              label: Titelbild (optional)
+              help: Bild zuerst über den Medien-Manager hochladen, dann hier auswählen

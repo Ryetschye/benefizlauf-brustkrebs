@@ -1,0 +1,195 @@
+title: Home
+extends@: default
+
+form:
+  fields:
+    tabs:
+      type: tabs
+      active: 1
+
+      fields:
+
+        veranstaltung:
+          type: tab
+          title: Veranstaltung
+
+          fields:
+            header.event_date:
+              type: date
+              label: Veranstaltungsdatum
+              validate:
+                required: true
+
+            header.event_location:
+              type: text
+              label: Veranstaltungsort
+              placeholder: Freizeitinsel Bad Abbach
+
+            header.hero_title:
+              type: text
+              label: Hervorgehobenes Wort im Titel
+              help: Wird pink hervorgehoben (Standard = "Brustkrebs")
+              placeholder: Brustkrebs
+
+        ueber:
+          type: tab
+          title: Über den Lauf
+
+          fields:
+            header.about_desc:
+              type: textarea
+              label: Beschreibungstext
+              rows: 4
+
+            header.round_distance:
+              type: text
+              label: Rundenlänge
+              placeholder: 1,6 km pro Runde
+
+            header.about_note:
+              type: editor
+              label: Info-Box Text
+              help: Fettschrift möglich mit **Text**
+
+        strecken:
+          type: tab
+          title: Strecken
+
+          fields:
+            header.routes_intro:
+              type: textarea
+              label: Einleitung Strecken
+              rows: 3
+
+            header.runner_route_desc:
+              type: textarea
+              label: Läuferstrecke – Beschreibung
+              rows: 3
+
+            header.walker_route_desc:
+              type: textarea
+              label: Walkerstrecke – Beschreibung
+              rows: 3
+
+        anmeldung:
+          type: tab
+          title: Anmeldung
+
+          fields:
+            header.registration_open:
+              type: toggle
+              label: Anmeldung geöffnet
+              highlight: 1
+              default: 0
+              options:
+                1: 'Ja – Link anzeigen'
+                0: 'Nein – "Öffnet bald" anzeigen'
+
+            header.registration_link:
+              type: url
+              label: Anmelde-Link (ZEITGEMAESS)
+              placeholder: 'https://...'
+
+            header.registration_text:
+              type: textarea
+              label: Beschreibungstext
+              rows: 3
+
+        zweck:
+          type: tab
+          title: Guter Zweck
+
+          fields:
+            header.charity_desc:
+              type: textarea
+              label: Einleitung
+              rows: 3
+
+            header.charity_text:
+              type: editor
+              label: Haupttext (Wunschbox etc.)
+              help: Fettschrift mit **Text**, Links mit [Linktext](URL)
+
+        rueckblick:
+          type: tab
+          title: Rückblick 2025
+
+          fields:
+            header.lookback_desc:
+              type: textarea
+              label: Beschreibungstext
+              rows: 3
+
+            header.lookback_quote:
+              type: textarea
+              label: Zitat für den Banner
+              rows: 2
+              help: Fettschrift mit **Text**
+
+            header.prev_erloes:
+              type: text
+              label: Nettoerlös 2025
+              placeholder: '~€16.500'
+
+            header.prev_helpers:
+              type: text
+              label: Ehrenamtliche Helfer
+              placeholder: '50+'
+
+        team:
+          type: tab
+          title: Team
+
+          fields:
+            header.team_members:
+              type: list
+              label: Teammitglieder
+              fields:
+                .name:
+                  type: text
+                  label: Name
+                .role:
+                  type: text
+                  label: Rolle
+                .initials:
+                  type: text
+                  label: Kürzel (2 Buchstaben)
+
+        sponsoren:
+          type: tab
+          title: Sponsoren
+
+          fields:
+            header.sponsors:
+              type: list
+              label: Sponsoren & Partner
+              help: 'Logo zuerst über den Medien-Manager (Seiteninhalt → Medien) hochladen, dann hier auswählen'
+              fields:
+                .name:
+                  type: text
+                  label: Name des Sponsors
+                .website:
+                  type: url
+                  label: Website (optional)
+                  placeholder: 'https://...'
+                .logo:
+                  type: pagemediaselect
+                  label: Logo-Datei
+
+        kontakt:
+          type: tab
+          title: Kontakt
+
+          fields:
+            header.contact_email:
+              type: email
+              label: E-Mail-Adresse
+
+            header.contact_website:
+              type: url
+              label: Website-URL
+
+            header.contact_address:
+              type: textarea
+              label: Adresse (Veranstaltungsort)
+              rows: 3

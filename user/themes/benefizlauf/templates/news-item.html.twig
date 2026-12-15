@@ -1,0 +1,98 @@
+{% set h = page.header %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="{{ h.summary ? h.summary|striptags|trim : page.summary|striptags|trim }}" />
+  <title>{{ page.title }} · Benefizlauf gegen Brustkrebs</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url('theme://images/favicon.svg') }}" />
+  <link rel="shortcut icon" href="{{ url('theme://images/favicon.svg') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url('theme://css/style.css') }}" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <header class="navbar navbar--solid" id="navbar">
+    <div class="container navbar__inner">
+      <a href="{{ base_url }}/" class="navbar__logo">
+        <img src="{{ url('theme://images/logo.svg') }}" alt="Benefizlauf gegen Brustkrebs Logo" class="navbar__logo-img" />
+        <span class="navbar__logo-text">Benefizlauf <span class="text-pink">2026</span></span>
+      </a>
+      <nav class="navbar__nav" id="navMenu">
+        <a href="{{ base_url }}/#ueber-den-lauf" class="nav-link">Über den Lauf</a>
+        <a href="{{ base_url }}/#strecken" class="nav-link">Strecken</a>
+        <a href="{{ base_url }}/#anmeldung" class="nav-link">Anmeldung</a>
+        <a href="{{ base_url }}/#guter-zweck" class="nav-link">Guter Zweck</a>
+        <a href="{{ base_url }}/#rueckblick" class="nav-link">Rückblick 2025</a>
+        <a href="{{ base_url }}/news" class="nav-link nav-link--active">News</a>
+        <a href="{{ base_url }}/#kontakt" class="nav-link">Kontakt</a>
+      </nav>
+      <button class="navbar__burger" id="burgerBtn" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== ARTIKEL-HEADER ===== -->
+    <section class="legal-header">
+      <div class="container">
+        <a href="{{ base_url }}/news" class="legal-header__back">← Zurück zur News-Übersicht</a>
+        <h1 class="legal-header__title">{{ page.title }}</h1>
+        <time class="article-date">{{ page.date|date('d.m.Y') }}</time>
+      </div>
+    </section>
+
+    <!-- ===== ARTIKEL-INHALT ===== -->
+    <section class="section section--white">
+      <div class="container">
+        <div class="article-wrap">
+
+          {% if h.image %}
+            {% set img = page.media[h.image] %}
+            {% if img %}
+              <div class="article-cover">
+                <img src="{{ img.cropResize(1200, 500).url }}" alt="{{ page.title }}" />
+              </div>
+            {% endif %}
+          {% endif %}
+
+          <div class="legal-content article-content">
+            {{ page.content|raw }}
+          </div>
+
+          <div class="article-back">
+            <a href="{{ base_url }}/news" class="btn btn--outline">← Alle News</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__logo">
+        <img src="{{ url('theme://images/logo.svg') }}" alt="Logo" class="footer__logo-img" />
+        <span>Benefizlauf Brustkrebs</span>
+      </div>
+      <p class="footer__copy">
+        &copy; {{ "now"|date("Y") }} Benefizlauf Brustkrebs · Alle Rechte vorbehalten
+      </p>
+      <nav class="footer__links">
+        <a href="{{ base_url }}/impressum">Impressum</a>
+        <a href="{{ base_url }}/datenschutz">Datenschutzerklärung</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="{{ url('theme://js/main.js') }}"></script>
+</body>
+</html>

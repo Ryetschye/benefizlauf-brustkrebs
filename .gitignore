@@ -1,12 +1,19 @@
-# OS
-.DS_Store
-Thumbs.db
-
-# Editor
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# Misc
-*.log
+# Plesk deploys the entire tracked tree. Keep Grav, editorial data and credentials local.
+*
+!/.gitignore
+!/user/
+!/user/blueprints/
+!/user/blueprints/pages/
+!/user/blueprints/pages/*.yaml
+!/user/themes/
+!/user/themes/benefizlauf/
+!/user/themes/benefizlauf/benefizlauf.yaml
+!/user/themes/benefizlauf/blueprints.yaml
+!/user/themes/benefizlauf/css/
+!/user/themes/benefizlauf/css/*.css
+!/user/themes/benefizlauf/images/
+!/user/themes/benefizlauf/images/*.svg
+!/user/themes/benefizlauf/js/
+!/user/themes/benefizlauf/js/*.js
+!/user/themes/benefizlauf/templates/
+!/user/themes/benefizlauf/templates/*.html.twig

@@ -1,14 +1,27 @@
+{% set h = page.header %}
+{% set months = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'] %}
+{% if h.event_date %}
+  {% set day       = h.event_date|date('j') %}
+  {% set month_idx = h.event_date|date('n') - 1 %}
+  {% set year      = h.event_date|date('Y') %}
+  {% set fmt_date  = day ~ '. ' ~ months[month_idx] ~ ' ' ~ year %}
+{% else %}
+  {% set fmt_date  = '' %}
+{% endif %}
+{% set hero_sub = fmt_date ~ (h.event_location ? ' · ' ~ h.event_location : '') %}
 <!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="2. Benefizlauf – gemeinsam gegen Brustkrebs am 20. September 2026 auf der Freizeitinsel Bad Abbach. Laufen, Walken und Gehen für einen guten Zweck." />
+  <meta name="description" content="2. Benefizlauf – gemeinsam gegen Brustkrebs{{ fmt_date ? ' am ' ~ fmt_date : '' }} auf der Freizeitinsel Bad Abbach. Laufen, Walken und Gehen für einen guten Zweck." />
   <title>2. Benefizlauf – gemeinsam gegen Brustkrebs · Bad Abbach 2026</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url('theme://images/favicon.svg') }}" />
+  <link rel="shortcut icon" href="{{ url('theme://images/favicon.svg') }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="{{ url('theme://css/style.css') }}" />
 </head>
 <body>
 
@@ -16,7 +29,7 @@
   <header class="navbar" id="navbar">
     <div class="container navbar__inner">
       <a href="#hero" class="navbar__logo">
-        <img src="assets/logo.svg" alt="Benefizlauf gegen Brustkrebs Logo" class="navbar__logo-img" />
+        <img src="{{ url('theme://images/logo.svg') }}" alt="Benefizlauf gegen Brustkrebs Logo" class="navbar__logo-img" />
         <span class="navbar__logo-text">Benefizlauf <span class="text-pink">2026</span></span>
       </a>
       <nav class="navbar__nav" id="navMenu">
@@ -25,6 +38,8 @@
         <a href="#anmeldung" class="nav-link">Anmeldung</a>
         <a href="#guter-zweck" class="nav-link">Guter Zweck</a>
         <a href="#rueckblick" class="nav-link">Rückblick 2025</a>
+        {% if h.sponsors %}<a href="#sponsoren" class="nav-link">Sponsoren</a>{% endif %}
+        <a href="{{ base_url }}/news" class="nav-link">News</a>
         <a href="#kontakt" class="nav-link">Kontakt</a>
       </nav>
       <button class="navbar__burger" id="burgerBtn" aria-label="Menü öffnen">
@@ -43,11 +58,11 @@
       </div>
       <div class="container hero__content">
         <div class="hero__ribbon">
-          <img src="assets/logo.svg" alt="Pink Ribbon" class="hero__ribbon-img" />
+          <img src="{{ url('theme://images/logo.svg') }}" alt="Pink Ribbon" class="hero__ribbon-img" />
         </div>
         <p class="hero__edition">2. Benefizlauf</p>
-        <h1 class="hero__title">Gemeinsam gegen<br /><span class="text-pink">Brustkrebs</span></h1>
-        <p class="hero__subtitle">20. September 2026 · Freizeitinsel Bad Abbach</p>
+        <h1 class="hero__title">Gemeinsam gegen<br /><span class="text-pink">{{ h.hero_title ?: 'Brustkrebs' }}</span></h1>
+        <p class="hero__subtitle">{{ hero_sub }}</p>
         <div class="hero__actions">
           <a href="#anmeldung" class="btn btn--primary btn--lg">Jetzt anmelden</a>
           <a href="#ueber-den-lauf" class="btn btn--outline btn--lg">Mehr erfahren</a>
@@ -64,28 +79,24 @@
         <div class="section__header">
           <span class="section__label">Das Event</span>
           <h2 class="section__title">Über den Lauf</h2>
-          <p class="section__desc">
-            Der Benefizlauf Bad Abbach ist ein Laufevent für alle – egal ob ambitionierter Läufer,
-            entspannter Walker oder Spaziergänger. Laufen, Walken und Gehen sind erlaubt,
-            Pausen inklusive. Jede vollendete Runde zählt!
-          </p>
+          <p class="section__desc">{{ h.about_desc }}</p>
         </div>
 
         <div class="cards cards--4">
           <div class="card card--highlight">
             <div class="card__icon">📅</div>
             <h3 class="card__title">Datum</h3>
-            <p class="card__value">20. September 2026</p>
+            <p class="card__value">{{ fmt_date }}</p>
           </div>
           <div class="card card--highlight">
             <div class="card__icon">📍</div>
             <h3 class="card__title">Ort</h3>
-            <p class="card__value">Freizeitinsel Bad Abbach</p>
+            <p class="card__value">{{ h.event_location ?: 'Freizeitinsel Bad Abbach' }}</p>
           </div>
           <div class="card card--highlight">
             <div class="card__icon">🔄</div>
             <h3 class="card__title">Rundenformat</h3>
-            <p class="card__value">1,6 km pro Runde</p>
+            <p class="card__value">{{ h.round_distance ?: '1,6 km pro Runde' }}</p>
           </div>
           <div class="card card--highlight">
             <div class="card__icon">🤝</div>
@@ -94,13 +105,58 @@
           </div>
         </div>
 
+        {% if h.about_note %}
         <div class="info-block">
           <div class="info-block__icon">ℹ️</div>
-          <p>Pausen sind ausdrücklich erlaubt! Jede vollendete Runde von 1,6&nbsp;km wird gezählt.
-             Ob du eine Runde läufst oder zehn – du bist dabei und hilfst damit einem großartigen Zweck.</p>
+          <div>{{ h.about_note|markdown }}</div>
         </div>
+        {% endif %}
       </div>
     </section>
+
+    <!-- ===== NEWS ===== -->
+    {% set news_page = grav.pages.find('/news') %}
+    {% set news_items = news_page ? news_page.children.order('date', 'desc') : [] %}
+    {% if news_items|length > 0 %}
+    <section class="section section--light" id="news">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__label">Aktuell</span>
+          <h2 class="section__title">News</h2>
+        </div>
+        <div class="news-grid">
+          {% for article in news_items|slice(0, 3) %}
+            {% set ah = article.header %}
+            <article class="news-card">
+              {% if ah.image %}
+                {% set img = article.media[ah.image] %}
+                {% if img %}
+                  <a href="{{ article.url }}" class="news-card__img-wrap">
+                    <img src="{{ img.cropResize(600, 340).url }}" alt="{{ article.title }}" loading="lazy" class="news-card__img" />
+                  </a>
+                {% endif %}
+              {% endif %}
+              <div class="news-card__body">
+                <time class="news-card__date">{{ article.date|date('d.m.Y') }}</time>
+                <h3 class="news-card__title">
+                  <a href="{{ article.url }}">{{ article.title }}</a>
+                </h3>
+                {% if ah.summary %}
+                  <p class="news-card__summary">{{ ah.summary }}</p>
+                {% endif %}
+                <a href="{{ article.url }}" class="news-card__link">Weiterlesen →</a>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+        {% if news_items|length > 3 %}
+          <div class="news-all">
+            <a href="{{ base_url }}/news" class="btn btn--outline">Alle News ansehen</a>
+          </div>
+        {% endif %}
+      </div>
+    </section>
+    {% endif %}
 
     <!-- ===== STRECKEN ===== -->
     <section class="section section--white" id="strecken">
@@ -108,10 +164,9 @@
         <div class="section__header">
           <span class="section__label">NEU 2026</span>
           <h2 class="section__title">Zwei Strecken – eine Mission</h2>
-          <p class="section__desc">
-            Beim 2. Benefizlauf gibt es erstmals zwei separate Strecken –
-            eine für Läufer und eine für Walker.
-          </p>
+          {% if h.routes_intro %}
+          <p class="section__desc">{{ h.routes_intro }}</p>
+          {% endif %}
         </div>
 
         <div class="cards cards--2">
@@ -119,7 +174,7 @@
             <div class="card__badge card__badge--runner">Läufer</div>
             <div class="card__icon card__icon--lg">🏃</div>
             <h3 class="card__title">Läuferstrecke</h3>
-            <p class="card__desc">Für alle, die in ihrem eigenen Tempo laufen möchten. Details zur Strecke folgen in Kürze.</p>
+            <p class="card__desc">{{ h.runner_route_desc }}</p>
             <div class="card__placeholder">
               <span>Streckendetails folgen</span>
             </div>
@@ -128,7 +183,7 @@
             <div class="card__badge card__badge--walker">Walker</div>
             <div class="card__icon card__icon--lg">🚶</div>
             <h3 class="card__title">Walkerstrecke</h3>
-            <p class="card__desc">Gemütliches Walken oder Gehen – dabei sein ist alles! Details zur Strecke folgen in Kürze.</p>
+            <p class="card__desc">{{ h.walker_route_desc }}</p>
             <div class="card__placeholder">
               <span>Streckendetails folgen</span>
             </div>
@@ -143,13 +198,18 @@
         <div class="section__header section__header--light">
           <span class="section__label section__label--light">Mitmachen</span>
           <h2 class="section__title section__title--light">Anmeldung</h2>
-          <p class="section__desc section__desc--light">
-            Die Anmeldung zum 2. Benefizlauf 2026 erfolgt über das Eventportal ZEITGEMAESS.
-            Der Anmeldelink wird rechtzeitig hier veröffentlicht.
-          </p>
+          <p class="section__desc section__desc--light">{{ h.registration_text }}</p>
         </div>
 
         <div class="anmeldung-box">
+          {% if h.registration_open and h.registration_link %}
+          <div class="anmeldung-box__icon">✅</div>
+          <h3 class="anmeldung-box__title">Anmeldung geöffnet!</h3>
+          <p class="anmeldung-box__text">
+            Jetzt direkt über das Eventportal ZEITGEMAESS anmelden – wir freuen uns auf dich!
+          </p>
+          <a href="{{ h.registration_link }}" target="_blank" rel="noopener" class="btn btn--white">Jetzt anmelden</a>
+          {% else %}
           <div class="anmeldung-box__icon">🔔</div>
           <h3 class="anmeldung-box__title">Anmeldung öffnet bald</h3>
           <p class="anmeldung-box__text">
@@ -157,6 +217,7 @@
             oder folge dem Lauftreff Bad Abbach auf Social Media, um keine Neuigkeiten zu verpassen.
           </p>
           <a href="#kontakt" class="btn btn--white">Benachrichtigung anfragen</a>
+          {% endif %}
         </div>
       </div>
     </section>
@@ -167,36 +228,25 @@
         <div class="section__header">
           <span class="section__label">Charity</span>
           <h2 class="section__title">Laufen für einen <span class="text-pink">guten Zweck</span></h2>
-          <p class="section__desc">
-            Alle Nettoerlöse kommen direkt Brustkrebspatientinnen zugute –
-            Frauen, die gerade in Behandlung sind, sich erholen oder in Remission leben.
-          </p>
+          <p class="section__desc">{{ h.charity_desc }}</p>
         </div>
 
         <div class="zweck-grid">
           <div class="zweck-text">
             <h3>Die Wunschbox</h3>
-            <p>
-              Betroffene Frauen können sich über einen speziellen Link für die <strong>Wunschbox</strong> registrieren.
-              Regionale Unternehmen und Sponsoren stellen Gutscheine und besondere Erlebnisse zur Verfügung –
-              kleine Freuden, die in schweren Zeiten viel bedeuten.
-            </p>
-            <p>
-              Mit deiner Teilnahme am Benefizlauf trägst du direkt dazu bei, dass diese Frauen
-              Unterstützung, Aufmerksamkeit und ein Lächeln erhalten.
-            </p>
+            {{ h.charity_text|markdown }}
             <div class="ribbon-symbol">
-              <img src="assets/logo.svg" alt="Pink Ribbon" />
+              <img src="{{ url('theme://images/logo.svg') }}" alt="Pink Ribbon" />
               <span>Gemeinsam gegen Brustkrebs</span>
             </div>
           </div>
           <div class="zweck-highlight">
             <div class="zweck-stat">
-              <div class="zweck-stat__number">~€16.500</div>
+              <div class="zweck-stat__number">{{ h.prev_erloes ?: '~€16.500' }}</div>
               <div class="zweck-stat__label">Nettoerlös beim 1. Benefizlauf 2025</div>
             </div>
             <div class="zweck-stat zweck-stat--secondary">
-              <div class="zweck-stat__number">50+</div>
+              <div class="zweck-stat__number">{{ h.prev_helpers ?: '50+' }}</div>
               <div class="zweck-stat__label">Ehrenamtliche Helferinnen & Helfer</div>
             </div>
           </div>
@@ -210,27 +260,23 @@
         <div class="section__header">
           <span class="section__label">Rückblick</span>
           <h2 class="section__title">1. Benefizlauf 2025 –<br />Eine unglaubliche Erfolgsgeschichte</h2>
-          <p class="section__desc">
-            Am 28. September 2025 fand der erste Benefizlauf gegen Brustkrebs auf der Freizeitinsel
-            Bad Abbach statt. Das Ergebnis hat sogar die Organisatoren überwältigt.
-          </p>
+          <p class="section__desc">{{ h.lookback_desc }}</p>
         </div>
 
         <div class="success-banner">
           <div class="success-banner__icon">🎉</div>
           <div class="success-banner__text">
-            <strong>„Unglaublich"</strong> – der einhellige Ausruf des Organisationsteams als der vorläufige
-            Nettoerlös von ca. <strong>€16.500</strong> bekanntgegeben wurde.
+            {{ h.lookback_quote|markdown }}
           </div>
         </div>
 
         <div class="cards cards--3">
           <div class="card card--stat">
-            <div class="card__stat-number text-pink">~€16.500</div>
+            <div class="card__stat-number text-pink">{{ h.prev_erloes ?: '~€16.500' }}</div>
             <div class="card__stat-label">Nettoerlös für Brustkrebspatientinnen</div>
           </div>
           <div class="card card--stat">
-            <div class="card__stat-number text-pink">50+</div>
+            <div class="card__stat-number text-pink">{{ h.prev_helpers ?: '50+' }}</div>
             <div class="card__stat-label">Ehrenamtliche Helfer im Einsatz</div>
           </div>
           <div class="card card--stat">
@@ -239,21 +285,81 @@
           </div>
         </div>
 
-        <!-- Galerie Placeholder -->
+        <!-- Galerie -->
         <div class="gallery-section">
           <h3 class="gallery-section__title">Impressionen vom 1. Benefizlauf</h3>
+          {% set sponsor_logos = [] %}
+          {% if h.sponsors %}
+            {% for sponsor in h.sponsors %}
+              {% if sponsor.logo %}
+                {% set sponsor_logos = sponsor_logos|merge([sponsor.logo]) %}
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+          {% set gallery_imgs = [] %}
+          {% for name, img in page.media.images %}
+            {% if name != h.media_order and name not in sponsor_logos %}
+              {% set gallery_imgs = gallery_imgs|merge([name]) %}
+            {% endif %}
+          {% endfor %}
           <div class="gallery-grid">
-            <div class="gallery-item gallery-item--placeholder"><span>Foto folgt</span></div>
-            <div class="gallery-item gallery-item--placeholder"><span>Foto folgt</span></div>
-            <div class="gallery-item gallery-item--placeholder"><span>Foto folgt</span></div>
-            <div class="gallery-item gallery-item--placeholder"><span>Foto folgt</span></div>
-            <div class="gallery-item gallery-item--placeholder"><span>Foto folgt</span></div>
-            <div class="gallery-item gallery-item--placeholder"><span>Foto folgt</span></div>
+            {% if gallery_imgs|length > 0 %}
+              {% for name in gallery_imgs %}
+                {% set img = page.media[name] %}
+                <div class="gallery-item">
+                  <img src="{{ img.cropResize(600, 450).url }}" alt="Impression vom 1. Benefizlauf 2025" loading="lazy" />
+                </div>
+              {% endfor %}
+            {% else %}
+              {% for i in 1..6 %}
+                <div class="gallery-item gallery-item--placeholder"><span>Foto folgt</span></div>
+              {% endfor %}
+            {% endif %}
           </div>
-          <p class="gallery-section__note">📷 Fotos werden in Kürze ergänzt</p>
+          {% if gallery_imgs|length == 0 %}
+            <p class="gallery-section__note">📷 Fotos werden in Kürze ergänzt</p>
+          {% endif %}
         </div>
       </div>
     </section>
+
+    <!-- ===== SPONSOREN ===== -->
+    {% if h.sponsors %}
+    <section class="section section--white" id="sponsoren">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__label">Unsere Unterstützer</span>
+          <h2 class="section__title">Sponsoren & Partner</h2>
+          <p class="section__desc">Herzlichen Dank an alle, die diesen Lauf möglich machen.</p>
+        </div>
+        <div class="sponsors-grid">
+          {% for sponsor in h.sponsors %}
+            {% set logo = sponsor.logo ? page.media[sponsor.logo] : null %}
+            <div class="sponsor-card">
+              {% if sponsor.website %}
+                <a href="{{ sponsor.website }}" target="_blank" rel="noopener noreferrer" class="sponsor-card__link" title="{{ sponsor.name }}">
+              {% endif %}
+                {% if logo %}
+                  <img src="{{ logo.url }}" alt="{{ sponsor.name }}" class="sponsor-card__logo" />
+                {% else %}
+                  <div class="sponsor-card__placeholder">{{ sponsor.name }}</div>
+                {% endif %}
+                <p class="sponsor-card__name">{{ sponsor.name }}</p>
+              {% if sponsor.website %}
+                </a>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+        <p class="sponsors__cta">
+          Du möchtest Sponsor werden?
+          {% if h.contact_email %}
+            <a href="mailto:{{ h.contact_email }}" class="sponsors__cta-link">Melde dich bei uns →</a>
+          {% endif %}
+        </p>
+      </div>
+    </section>
+    {% endif %}
 
     <!-- ===== TEAM ===== -->
     <section class="section section--light" id="team">
@@ -268,36 +374,13 @@
         </div>
 
         <div class="cards cards--3">
+          {% for member in h.team_members %}
           <div class="card card--person">
-            <div class="card__avatar">LP</div>
-            <h3 class="card__name">Lisa Procher</h3>
-            <p class="card__role">Mitgründerin</p>
+            <div class="card__avatar">{{ member.initials }}</div>
+            <h3 class="card__name">{{ member.name }}</h3>
+            <p class="card__role">{{ member.role }}</p>
           </div>
-          <div class="card card--person">
-            <div class="card__avatar">KZ</div>
-            <h3 class="card__name">Karin Zenisek</h3>
-            <p class="card__role">Mitgründerin</p>
-          </div>
-          <div class="card card--person">
-            <div class="card__avatar">NB</div>
-            <h3 class="card__name">Nicole Blüml</h3>
-            <p class="card__role">Mitgründerin</p>
-          </div>
-          <div class="card card--person">
-            <div class="card__avatar">DH</div>
-            <h3 class="card__name">Doris Huber</h3>
-            <p class="card__role">Mitgründerin</p>
-          </div>
-          <div class="card card--person">
-            <div class="card__avatar">MB</div>
-            <h3 class="card__name">Michaela Bock</h3>
-            <p class="card__role">Mitgründerin</p>
-          </div>
-          <div class="card card--person">
-            <div class="card__avatar">BS</div>
-            <h3 class="card__name">Bernhard Schöberl</h3>
-            <p class="card__role">Mitgründer</p>
-          </div>
+          {% endfor %}
         </div>
 
         <div class="partners">
@@ -318,20 +401,26 @@
           <h2 class="section__title section__title--light">Kontakt</h2>
         </div>
         <div class="kontakt-grid">
+          {% if h.contact_email %}
           <div class="kontakt-item">
             <div class="kontakt-item__icon">✉️</div>
             <h3 class="kontakt-item__label">E-Mail</h3>
-            <a href="mailto:info@lauftreff-bad-abbach.de" class="kontakt-item__value">info@lauftreff-bad-abbach.de</a>
+            <a href="mailto:{{ h.contact_email }}" class="kontakt-item__value">{{ h.contact_email }}</a>
           </div>
+          {% endif %}
+          {% if h.contact_website %}
           <div class="kontakt-item">
             <div class="kontakt-item__icon">🌐</div>
             <h3 class="kontakt-item__label">Website</h3>
-            <a href="https://www.lauftreff-bad-abbach.de" target="_blank" rel="noopener" class="kontakt-item__value">lauftreff-bad-abbach.de</a>
+            <a href="{{ h.contact_website }}" target="_blank" rel="noopener" class="kontakt-item__value">
+              {{ h.contact_website|replace({'https://': '', 'http://': '', 'www.': ''}) }}
+            </a>
           </div>
+          {% endif %}
           <div class="kontakt-item">
             <div class="kontakt-item__icon">📍</div>
             <h3 class="kontakt-item__label">Veranstaltungsort</h3>
-            <span class="kontakt-item__value">Freizeitinsel Bad Abbach<br />Donaustraße, Bad Abbach</span>
+            <span class="kontakt-item__value">{{ h.contact_address|nl2br }}</span>
           </div>
         </div>
       </div>
@@ -343,18 +432,22 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__logo">
-        <img src="assets/logo.svg" alt="Logo" class="footer__logo-img" />
-        <span>Benefizlauf Bad Abbach</span>
+        <img src="{{ url('theme://images/logo.svg') }}" alt="Logo" class="footer__logo-img" />
+        <span>Benefizlauf Brustkrebs</span>
       </div>
       <p class="footer__copy">
-        &copy; 2026 Lauftreff Bad Abbach e.V. · Alle Rechte vorbehalten
+        &copy; {{ "now"|date("Y") }} Benefizlauf Brustkrebs · Alle Rechte vorbehalten
       </p>
       <nav class="footer__links">
-        <a href="https://www.lauftreff-bad-abbach.de" target="_blank" rel="noopener">Lauftreff Bad Abbach</a>
+        {% if h.contact_website %}
+        <a href="{{ h.contact_website }}" target="_blank" rel="noopener">Benefizlauf Brustkrebs</a>
+        {% endif %}
+        <a href="{{ base_url }}/impressum">Impressum</a>
+        <a href="{{ base_url }}/datenschutz">Datenschutzerklärung</a>
       </nav>
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="{{ url('theme://js/main.js') }}"></script>
 </body>
 </html>

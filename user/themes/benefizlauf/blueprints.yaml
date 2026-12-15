@@ -1,0 +1,10 @@
+name: Benefizlauf
+version: 1.0.0
+description: Theme für den Benefizlauf Brustkrebs
+icon: theme
+author:
+  name: Benefizlauf Brustkrebs
+homepage: https://benefizlauf-brustkrebs.de
+
+dependencies:
+  - { name: grav, version: '>=1.7.0' }
